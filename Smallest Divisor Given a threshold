@@ -1,0 +1,15 @@
+import math
+class Solution:
+    def smallestDivisor(self, nums: List[int], threshold: int) -> int:
+        start=1
+        end=max(nums)
+        while start<=end:
+            mid=(start+end)//2
+            su=0
+            for i in nums:
+                su+=math.ceil(i/mid)
+            if su<=threshold:
+                end=mid-1
+            if su>threshold:
+                start=mid+1
+        return start
